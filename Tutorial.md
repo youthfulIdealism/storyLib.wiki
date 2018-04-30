@@ -164,4 +164,41 @@ PartyMember alice = new PartyMember("Alice", new Female());
 alice.tags.Add("coward");
 party.members.Add(alice);
 
-Now, when we run the program, it will ensure
+Now, when we run the program, it will ensure that Steve or Susan will be the hero, while Jim or Alice will be the coward. It might output something like this:
+
+"Steve charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! Jim runs away screaming."
+
+# Using pronouns
+
+Let's make the coward wet his/her pants:
+```
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. $COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+```
+We can access the relevant pronoun package using ROLE.SEX, and the correct pronoun can be generated using one of the following variables:
+HESHE
+HIMHER
+HISHERS
+HISHER
+HIMSELFHERSELF
+
+Now, the program can generate one of the two following coward segments:
+Jim runs away screaming. he wets his pants.
+Alice runs away screaming. she wets her pants.
+
+# Sending commands to the word replacer
+Did you notice that in the coward segment, he/she should have been capitalized, but wasn't? Luckily, the language has a series of built-in commands. You can access these commands by using a backslash ('\').
+
+The following are all available commands:
+\t - insert a tab
+\n - insert a newline
+\^ - capitalize the next character.
+
+So, we can fix the grammatical faux-pas by tweaking the coward segment slightly:
+```
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+```
+The program can now generate one of the two following coward segments:
+Jim runs away screaming. He wets his pants.
+Alice runs away screaming. She wets her pants.
