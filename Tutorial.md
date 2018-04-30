@@ -192,9 +192,9 @@ Alice runs away screaming. she wets her pants.
 Did you notice that in the coward segment, he/she should have been capitalized, but wasn't? Luckily, the language has a series of built-in commands. You can access these commands by using a backslash ('\\').
 
 The following are all available commands:
-\t - insert a tab
-\n - insert a newline
-\^ - capitalize the next character.
+* \t - insert a tab
+* \n - insert a newline
+* \^ - capitalize the next character.
 
 So, we can fix the grammatical faux-pas by tweaking the coward segment slightly:
 ```
