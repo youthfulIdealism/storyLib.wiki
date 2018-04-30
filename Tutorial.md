@@ -189,7 +189,7 @@ Jim runs away screaming. he wets his pants.
 Alice runs away screaming. she wets her pants.
 
 # Sending commands to the word replacer
-Did you notice that in the coward segment, he/she should have been capitalized, but wasn't? Luckily, the language has a series of built-in commands. You can access these commands by using a backslash ('\').
+Did you notice that in the coward segment, he/she should have been capitalized, but wasn't? Luckily, the language has a series of built-in commands. You can access these commands by using a backslash ('\\').
 
 The following are all available commands:
 \t - insert a tab
