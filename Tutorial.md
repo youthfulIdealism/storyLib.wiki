@@ -104,12 +104,14 @@ $HERO.NAME$ charges around the corner and comes face to face with a goblin. The 
 We can't run the story quite yet--the library doesn't have any characters to draw from. We'll need to add some. Add the following lines after Party party = new Party();
 ```
 PartyMember steve = new PartyMember("Steve", new Male());
-party.add(steve);
+party.members.Add(steve);
 PartyMember susan = new PartyMember("Susan", new Female());
-party.add(susan);
+party.members.Add(susan);
 ```
 
-We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a PronounPackage, so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two pronoun packages included in the library.
+We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a PronounPackage, so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two default pronoun packages included in the library.
+
+For a bucketload of fun, you can try procedurally generating characters instead of defining them manually.
 
 Running your program should now produce one of the following two pieces of text:
 "Steve charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
@@ -128,9 +130,9 @@ PlotPointRegistrar.basePath = "<your directory>/";
 //Set up the cast of characters in your story. We'll add more here later. :)
 Party party = new Party();
 PartyMember steve = new PartyMember("Steve", new Male());
-party.add(steve);
+party.members.Add(steve);
 PartyMember susan = new PartyMember("Susan", new Female());
-party.add(susan);
+party.members.Add(susan);
 
 //load your plot point
 PlotPointFactory plotPointFactory = PlotPointRegistrar.GetPlotPointFactory("my_first_plot_point");
@@ -141,3 +143,25 @@ PlotPoint plot = plotPointFactory.generatePlotPoint(thesaurus, party);
 //Print out the story text
 Console.WriteLine(plot.text);
 ```
+
+#Specifying and filtering by characteristics
+The library has the power to select people by their traits. Let's add a counterpoint to the intrepid hero: the coward!
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming.
+```
+Each PartyMember has a set of tags, representing whatever arbitrary characteristics are convenient to your story. These could be personality characteristics (cowardly, brave, smarmy, nice), physical characteristics (athletic, fat, extra_arms), knowledge sets (class_rogue, class_knight, occupation_librarian), or anything else that strikes your fancy. In this case, we apply a filter to ensure that our HERO and COWARD have certain attributes. In this case, we apply the filter "no_tag coward" to the hero. It wouldn't make sense for our intrepid hero to be a coward. In the meantime, our coward _should_ have the tag coward, so we apply the filter "tag coward" to the coward.
+
+Of course, this means we need to have some cowards in our party. Add the following to the party definition:
+PartyMember jim = new PartyMember("Jim", new Male());
+jim.tags.Add("coward");
+party.members.add(jim);
+PartyMember alice = new PartyMember("Alice", new Female());
+alice.tags.Add("coward");
+party.members.Add(alice);
+
+Now, when we run the program, it will ensure
