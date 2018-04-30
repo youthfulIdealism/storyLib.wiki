@@ -160,7 +160,7 @@ Of course, this means we need to have some cowards in our party. Add the followi
 ```
 PartyMember jim = new PartyMember("Jim", new Male());
 jim.tags.Add("coward");
-party.members.add(jim);
+party.members.Add(jim);
 PartyMember alice = new PartyMember("Alice", new Female());
 alice.tags.Add("coward");
 party.members.Add(alice);
