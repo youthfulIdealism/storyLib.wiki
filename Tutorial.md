@@ -202,8 +202,8 @@ So, we can fix the grammatical faux-pas by tweaking the coward segment slightly:
 $HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
 ```
 The program can now generate one of the two following coward segments:
-Jim runs away screaming. He wets his pants.
-Alice runs away screaming. She wets her pants.
+"Jim runs away screaming. He wets his pants.""
+"Alice runs away screaming. She wets her pants."
 
 The plot point file should now look like this:
 
