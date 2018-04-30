@@ -215,3 +215,7 @@ The plot point file should now look like this:
 #text
 $HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
 ```
+
+# Giving the player options
+
+The library comes with the ability to give the player options and branch the story.
