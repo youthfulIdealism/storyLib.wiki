@@ -31,7 +31,7 @@ Party party = new Party();
 PlotPointFactory plotPointFactory = PlotPointRegistrar.GetPlotPointFactory("my_first_plot_point");
 
 //generate the plot point from the loaded file
-PlotPoint plot = plotPoint.generatePlotPoint(thesaurus, party);
+PlotPoint plot = plotPointFactory.generatePlotPoint(thesaurus, party);
 
 //Print out the story text
 Console.WriteLine(plot.text);
@@ -61,3 +61,19 @@ The PlotPointRegistrar is responsible for keeping track of and fetching your plo
 Party party = new Party();
 ```
 Party keeps track of the people in your story and the resources available to them. Right now, there aren't any people in your story--but we do need an empty party to keep the compiler happy.
+
+```
+PlotPointFactory plotPointFactory = PlotPointRegistrar.GetPlotPointFactory("my_first_plot_point");
+```
+Here, we ask the PlotPointRegistrar for your plot point. It will look for a file named "my_first_plot_point.txt" in PlotPointRegistrar.basePath. So, if your base path is "C:/users/Odysseus/documents/story/", PlotPointRegistrar will try to fetch the file "C:/users/Odysseus/documents/story/my_first_plot_point.txt". The PlotPointRegistrar will return a PlotPointFactory, which will be used in the next line:
+
+```
+PlotPoint plot = plotPoint.generatePlotPoint(thesaurus, party);
+```
+Here, we ask the PlotPointFactory to insert characters into the story, replace words with synonyms, find and replace variables, and run any scripts encountered. The PlotPointFactory will output a usable plot point.
+
+```
+Console.WriteLine(plot.text);
+```
+
+Finally, we print out the plot text.
