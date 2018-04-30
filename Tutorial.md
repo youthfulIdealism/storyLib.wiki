@@ -111,7 +111,33 @@ party.add(susan);
 
 We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a PronounPackage, so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two pronoun packages included in the library.
 
-Running your program will now produce one of the following two pieces of text:
+Running your program should now produce one of the following two pieces of text:
 "Steve charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
 "Susan charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
 
+Your program file should now look like this:
+```
+//Set up the scripting language and ancillary functions 
+CommandRegistrar.buildDefaultLanguage();
+FilterRegistrar.buildDefaultLanguage();
+Thesaurus thesaurus = new Thesaurus();
+
+//Tell the library where to find your story files
+PlotPointRegistrar.basePath = "<your directory>/";
+
+//Set up the cast of characters in your story. We'll add more here later. :)
+Party party = new Party();
+PartyMember steve = new PartyMember("Steve", new Male());
+party.add(steve);
+PartyMember susan = new PartyMember("Susan", new Female());
+party.add(susan);
+
+//load your plot point
+PlotPointFactory plotPointFactory = PlotPointRegistrar.GetPlotPointFactory("my_first_plot_point");
+
+//generate the plot point from the loaded file
+PlotPoint plot = plotPointFactory.generatePlotPoint(thesaurus, party);
+
+//Print out the story text
+Console.WriteLine(plot.text);
+```
