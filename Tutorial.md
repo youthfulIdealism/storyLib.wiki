@@ -36,3 +36,28 @@ PlotPoint plot = plotPoint.generatePlotPoint(thesaurus, party);
 //Print out the story text
 Console.WriteLine(plot.text);
 ```
+
+When you run the program, the console should read:
+"The hero charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
+
+Let's break this down line by line.
+```
+CommandRegistrar.buildDefaultLanguage();
+FilterRegistrar.buildDefaultLanguage();
+```
+The library has a set of built-in commands and filters used to direct the flow of the story. Here, we set up the default command and filter set for use later in the tutorial. The command and filter set can be added to or even completely replaced.
+
+```
+Thesaurus thesaurus = new Thesaurus();
+```
+The library can replace marked words with synonyms you define. You'll learn how to use this feature later in the tutorial--but for now, we need an empty thesaurus to make everything work.
+
+```
+PlotPointRegistrar.basePath = "<your directory>/";
+```
+The PlotPointRegistrar is responsible for keeping track of and fetching your plot points. Here, we tell it where your plot points are located.
+
+```
+Party party = new Party();
+```
+Party keeps track of the people in your story and the resources available to them. Right now, there aren't any people in your story--but we do need an empty party to keep the compiler happy.
