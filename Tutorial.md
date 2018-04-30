@@ -178,11 +178,11 @@ Let's make the coward wet his/her pants:
 $HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. $COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
 ```
 We can access the relevant pronoun package using ROLE.SEX, and the correct pronoun can be generated using one of the following variables:
-HESHE
-HIMHER
-HISHERS
-HISHER
-HIMSELFHERSELF
+* HESHE
+* HIMHER
+* HISHERS
+* HISHER
+* HIMSELFHERSELF
 
 Now, the program can generate one of the two following coward segments:
 Jim runs away screaming. he wets his pants.
@@ -194,7 +194,7 @@ Did you notice that in the coward segment, he/she should have been capitalized, 
 The following are all available commands:
 * \t - insert a tab
 * \n - insert a newline
-* \^ - capitalize the next character.
+* \\^ - capitalize the next character.
 
 So, we can fix the grammatical faux-pas by tweaking the coward segment slightly:
 ```
