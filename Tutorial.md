@@ -77,3 +77,41 @@ Console.WriteLine(plot.text);
 ```
 
 Finally, we print out the plot text.
+
+# Adding characters to your story
+
+"The hero" is generic and boring. We'd like to select a specific person to fill the hero's role.
+
+To do so, we need to define a "#person" in our plot file, like so:
+```
+#person HERO
+```
+
+Additionally, we need to direct the library to insert the hero's name into the story:
+```
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!
+```
+Anything between dollar signs is read as a variable, and will be replaced by the library. In this case, the hero's name will be inserted into the text.
+
+The file should now look like this:
+```
+#person HERO
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!
+```
+
+We can't run the story quite yet--the library doesn't have any characters to draw from. We'll need to add some. Add the following lines after Party party = new Party();
+```
+PartyMember steve = new PartyMember("Steve", new Male());
+party.add(steve);
+PartyMember susan = new PartyMember("Susan", new Female());
+party.add(susan);
+```
+
+We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a PronounPackage, so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two pronoun packages included in the library.
+
+Running your program will now produce one of the following two pieces of text:
+"Steve charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
+"Susan charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword!"
+
