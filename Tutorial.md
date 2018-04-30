@@ -144,7 +144,7 @@ PlotPoint plot = plotPointFactory.generatePlotPoint(thesaurus, party);
 Console.WriteLine(plot.text);
 ```
 
-#Specifying and filtering by characteristics
+# Specifying and filtering by characteristics
 The library has the power to select people by their traits. Let's add a counterpoint to the intrepid hero: the coward!
 ```
 #person HERO
