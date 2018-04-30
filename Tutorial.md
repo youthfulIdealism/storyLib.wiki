@@ -202,3 +202,14 @@ $HERO.NAME$ charges around the corner and comes face to face with a goblin. The 
 The program can now generate one of the two following coward segments:
 Jim runs away screaming. He wets his pants.
 Alice runs away screaming. She wets her pants.
+
+The plot point file should now look like this:
+
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+```
