@@ -154,7 +154,7 @@ The library has the power to select people by their traits. Let's add a counterp
 #text
 $HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming.
 ```
-Each PartyMember has a set of tags, representing whatever arbitrary characteristics are convenient to your story. These could be personality characteristics (cowardly, brave, smarmy, nice), physical characteristics (athletic, fat, extra_arms), knowledge sets (class_rogue, class_knight, occupation_librarian), or anything else that strikes your fancy. In this case, we apply a filter to ensure that our HERO and COWARD have certain attributes. In this case, we apply the filter "no_tag coward" to the hero. It wouldn't make sense for our intrepid hero to be a coward. In the meantime, our coward _should_ have the tag coward, so we apply the filter "tag coward" to the coward.
+Each PartyMember has a set of [tags](https://github.com/youthfulIdealism/storyLib/wiki/Tags), representing whatever arbitrary characteristics are convenient to your story. These could be personality characteristics (cowardly, brave, smarmy, nice), physical characteristics (athletic, fat, extra_arms), knowledge sets (class_rogue, class_knight, occupation_librarian), or anything else that strikes your fancy. In this case, we apply a filter to ensure that our HERO and COWARD have certain attributes. In this case, we apply the filter "no_tag coward" to the hero. It wouldn't make sense for our intrepid hero to be a coward. In the meantime, our coward _should_ have the tag coward, so we apply the filter "tag coward" to the coward.
 
 Of course, this means we need to have some cowards in our party. Add the following to the party definition:
 ```
