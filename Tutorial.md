@@ -594,7 +594,7 @@ Here's how it looks in the plot file:
 #person COWARD
     tag coward
 #text
-$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ <run intense> away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ <v_run intense> away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
 
 You have $RESOURCE.HEALTH$ health.
 #option Stab the goblin
