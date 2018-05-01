@@ -218,4 +218,94 @@ $HERO.NAME$ charges around the corner and comes face to face with a goblin. The 
 
 # Giving the player options
 
-The library comes with the ability to give the player options and branch the story.
+The library comes with the ability to give the player options and branch the story. In order to do this, we need to make some pretty big changes to the C# file. Here's the whole class:
+
+```
+class Program
+    {
+        public static Program instance;
+        public PlotPoint plot;
+        public Thesaurus thesaurus;
+        public Party party;
+
+        static void Main(string[] args)
+        {
+            instance = new Program();
+            instance.setUp();
+            instance.printTextAndPresentOption();
+        }
+
+        public void setUp()
+        {
+            //Set up the scripting language and ancillary functions 
+            CommandRegistrar.buildDefaultLanguage();
+            FilterRegistrar.buildDefaultLanguage();
+            thesaurus = new Thesaurus();
+
+            //Tell the library where to find your story files
+            PlotPointRegistrar.basePath = "<your path>/";
+
+            //Set up the cast of characters in your story. We'll add more here later. :)
+            party = new Party();
+            PartyMember steve = new PartyMember("Steve", new Male());
+            party.members.Add(steve);
+            PartyMember susan = new PartyMember("Susan", new Female());
+            party.members.Add(susan);
+            PartyMember jim = new PartyMember("Jim", new Male());
+            jim.tags.Add("coward");
+            party.members.Add(jim);
+            PartyMember alice = new PartyMember("Alice", new Female());
+            alice.tags.Add("coward");
+            party.members.Add(alice);
+
+            //load your plot point
+            PlotPointFactory plotPointFactory = PlotPointRegistrar.GetPlotPointFactory("my_first_plot_point");
+
+            //generate the plot point from the loaded file
+            plot = plotPointFactory.generatePlotPoint(thesaurus, party);
+
+            //Add handlers for the story continuing.
+            PlotPoint.continuePlotArcEvent += continueStoryEvent;
+            PlotPoint.newPlotArcEvent += changeStoryEvent;
+        }
+
+
+        public void printTextAndPresentOption()
+        {
+            //Print out the story
+            Console.WriteLine(plot.text);
+
+            //print out each option available to the player
+            for (int i = 0; i < plot.options.Count; i++)
+            {
+                Console.WriteLine("\t" + i + "] " + plot.options[i].descriptor);
+            }
+
+            //get the player choice
+            string choiceStr = Console.ReadLine();
+            int choice = -1;
+            while (!int.TryParse(choiceStr, out choice))
+            {
+                choiceStr = Console.ReadLine();
+            }
+
+            //tell the plot to do whatever the player asked
+            plot.MakeChoice(choice);
+
+            //print out the results of the choice.
+            printTextAndPresentOption();
+        }
+
+        static void continueStoryEvent(object sender, Command_Contnue_Story_Args e)
+        {
+            //Switch to the next plot. Roles are maintained.
+            instance.plot = e.nextPlotPoint.generatePlotPoint(instance.plot.context, instance.thesaurus);
+        }
+
+        static void changeStoryEvent(object sender, Command_Contnue_Story_Args e)
+        {
+            //Switch to the next plot. Roles are re-generated.
+            instance.plot = e.nextPlotPoint.generatePlotPoint(instance.thesaurus, instance.party);
+        }
+    }
+```
