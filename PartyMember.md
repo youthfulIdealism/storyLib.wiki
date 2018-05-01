@@ -1,1 +1,1 @@
-A PartyMember is any character available for insertion into your Plots. Each PartyMember has a name, a set of tags, and a [PronounPackage](https://github.com/youthfulIdealism/storyLib/wiki/Pronoun-Packages).
+A PartyMember is any character available for insertion into your Plots. Each PartyMember has a name, a set of [Tags](https://github.com/youthfulIdealism/storyLib/wiki/Tags), and a [PronounPackage](https://github.com/youthfulIdealism/storyLib/wiki/Pronoun-Packages).
