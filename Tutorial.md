@@ -411,6 +411,52 @@ Now when you run the story, you should have the option to make the hero stab the
 
 # Resources and More Scripting
 
-The Party can have resources. Resources are primarily modified through scripting. Let's give the player a new resource; health.
+The Party can have resources. Resources are primarily modified through scripting. Let's give the player a new resource; health. When health drops low enough, we'll give the player the option to drink a health potion.
 
-Add the following line to setUp()
+Add the following line to setUp(), right after you add the characters to the party:
+
+```
+//set up resources
+party.resources.Add("HEALTH", 100);
+```
+
+This way, the player starts with 100 health. It's generally useful for a player to know what resources are available to them, so we'll add a line to the plot file to show the player their current health:
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+
+You have $RESOURCE.HEALTH$ health.
+
+#option Stab the goblin
+	continue_story stab_goblin
+#option Give the goblin pie
+	continue_story give_goblin_pie
+```
+
+The player's current health should now be displayed whenever this plot point is encountered. You can show any resources by using $RESOURCE.<resource name>$.
+
+Now, we should subtract player health when stabbing the goblin. Goblins don't let themselves get stabbed without putting up a fight.
+
+There are two ways to do this: you can add a script line to the option, or you can add a script to the stab_goblin plot point. We'll try both ways. Here's how you add a script line to the option:
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+
+You have $RESOURCE.HEALTH$ health.
+
+#option Stab the goblin
+        resource_subtract HEALTH 30
+	continue_story stab_goblin
+#option Give the goblin pie
+	continue_story give_goblin_pie
+```
+
+The script will be executed when the player selects the option, before the next script is displayed.
