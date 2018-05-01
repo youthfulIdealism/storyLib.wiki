@@ -385,4 +385,27 @@ $HERO.NAME$ charges around the corner and comes face to face with a goblin. The 
 #option Give the goblin pie
 	continue_story give_goblin_pie
 ```
-The #option header works like this: everything on the same line as "#option" is the option text. Each line between the "#option" header and the next header can contain a scripting command. "continue_story" is one of the default scripting commands that tells the library to look for the next story segment. Use "continue_story" when you want to preserve roles--the person assigned to HERO will still be HERO in the next story segment. Use "change_story" when you want to 
+The #option header works like this: everything on the same line as "#option" is the option text. Each line between the "#option" header and the next header can contain a scripting command. "continue_story" is one of the default scripting commands that tells the library to look for the next story segment. Use "continue_story" when you want to preserve roles--the person assigned to HERO will still be HERO in the next story segment. Use "change_story" when you want the library to assign new people to all roles.
+
+Of course, now we need a story where the hero stabs the goblin, and a story where the hero gives the goblin pie.
+
+Add a new text file named "stab_goblin" to the folder your starting story is in. Paste the following into it:
+```
+#text
+$HERO.NAME$ stabs the goblin in the face. What fun!
+
+#option continue
+	change_story my_first_plot_point
+```
+
+Add a new text file named "give_goblin_pie" to the folder your starting story is in. Paste the following into it:
+```
+#text
+$HERO.NAME$ gives the goblin a pie. They're now best friends!
+
+#option continue
+	change_story my_first_plot_point
+```
+
+Now when you run the story, you should have the option to make the hero stab the goblin or give the goblin pie. Continuing the story after the choice brings you back to the first plot point--but because "change_story" was used instead of "continue_story", the roles are wiped and reassigned.
+
