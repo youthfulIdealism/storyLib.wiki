@@ -460,3 +460,16 @@ You have $RESOURCE.HEALTH$ health.
 ```
 
 The script will be executed when the player selects the option, before the next script is displayed.
+
+This can also be accomplished by modifying the stab_goblin plot file:
+```
+#text
+$HERO.NAME$ stabs the goblin in the face. What fun!
+#script
+	resource_subtract HEALTH 30
+
+#option continue
+	change_story my_first_plot_point
+```
+
+The script will be run before the plot point is generated.
