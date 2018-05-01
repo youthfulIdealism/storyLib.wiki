@@ -608,3 +608,11 @@ You have $RESOURCE.HEALTH$ health.
 		continue_story drink_health_potion
 #end
 ```
+
+You'll notice that, when we actually run the project, the word is not the correct tense. We can correct the tense by adding a tense flag to the braces:
+
+```
+<v_run intense -present>
+```
+
+Now, the word should be the correct tense.
