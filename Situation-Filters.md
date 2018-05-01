@@ -15,6 +15,7 @@ Situational filters ensure that actions only take place if certain situational c
 Everything between the #filter and #end tag is added to the plot only if all the conditions can be met AND all roles declared between the #filter and #end tag can be filled successfully.
 
 The library comes with a number of built-in situational filters:
+
 | filter | arguments | example |
 | --- | --- | --- |
 | person_is_declared | role | `person_is_declared SHOPKEEPER` |
