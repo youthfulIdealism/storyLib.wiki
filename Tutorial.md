@@ -409,3 +409,8 @@ $HERO.NAME$ gives the goblin a pie. They're now best friends!
 
 Now when you run the story, you should have the option to make the hero stab the goblin or give the goblin pie. Continuing the story after the choice brings you back to the first plot point--but because "change_story" was used instead of "continue_story", the roles are wiped and reassigned.
 
+# Resources and More Scripting
+
+The Party can have resources. Resources are primarily modified through scripting. Let's give the player a new resource; health.
+
+Add the following line to setUp()
