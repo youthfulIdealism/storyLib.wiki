@@ -369,3 +369,20 @@ public void printTextAndPresentOption()
         }
 ```
 This is almost exactly the same as before, but now, we can present and make choices.
+
+Now we can change the plot file to add branching stories:
+
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ runs away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+
+#option Stab the goblin
+	continue_story stab_goblin
+#option Give the goblin pie
+	continue_story give_goblin_pie
+```
+The #option header works like this: everything on the same line as "#option" is the option text. Each line between the "#option" header and the next header can contain a scripting command. "continue_story" is one of the default scripting commands that tells the library to look for the next story segment. Use "continue_story" when you want to preserve roles--the person assigned to HERO will still be HERO in the next story segment. Use "change_story" when you want to 
