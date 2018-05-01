@@ -15,7 +15,7 @@ The library comes with several built-in filters:
 | no_tag | string | `no_tag edible` |
 
 # Adding Filters
-The set of available filters can be expanded. The first step is to implement a Filter<PartyMember>. The arguments to the filter will be passed to it via a string[] array. It must have a valid constructor that accepts a string[]--otherwise it won't work.
+The set of available filters can be expanded. The first step is to implement a `Filter<PartyMember>`. The arguments to the filter will be passed to it via a string[] array. It must have a valid constructor that accepts a string[]--otherwise it won't work.
 
 The second step is to register your new filter in the FilterRegistrar. Pass in the string by which the filter can be accessed in the plot file. For example, the following:
 ```
