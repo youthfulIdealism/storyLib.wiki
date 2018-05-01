@@ -473,3 +473,24 @@ $HERO.NAME$ stabs the goblin in the face. What fun!
 ```
 
 The script will be run before the plot point is generated.
+
+# Filtering
+
+You can make anything dependent on conditions. Want an option to be available only when you have enough resources? You can do that. Want to add text if someone in the party has the tag "grouchy_pants"? Doable.
+
+These sorts of things are accomplished with the "#filter" header. Everything between a "#filter" header and "#end" header are added to the plot point IF:
+* all the filter conditions are met AND
+* all the roles declared in the filter can be filled
+
+For example, we'll give the player the option to drink a health potion with his/her health is too low. First, we'll add a plot point for the health potion, named "drink_health_potion":
+```
+#text
+$HERO.NAME$ ducks around the corner and glugs a health potion.
+
+#script
+	resource_set HEALTH 100
+
+#option continue
+	change_story my_first_plot_point
+```
+
