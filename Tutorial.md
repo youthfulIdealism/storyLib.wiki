@@ -439,7 +439,7 @@ You have $RESOURCE.HEALTH$ health.
 
 The player's current health should now be displayed whenever this plot point is encountered. You can show any resources by using
 ```
-$RESOURCE.<resource name>$.
+$RESOURCE.<resource name>$
 ```
 
 Now, we should subtract player health when stabbing the goblin. Goblins don't let themselves get stabbed without putting up a fight.
