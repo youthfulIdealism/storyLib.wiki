@@ -1,0 +1,1 @@
+A Tag is a string containing no whitespace that identifies the characteristics of a given object within the library. PartyMembers and WordExtensions both have tags.
