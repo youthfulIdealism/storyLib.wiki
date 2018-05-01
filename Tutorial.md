@@ -109,7 +109,7 @@ PartyMember susan = new PartyMember("Susan", new Female());
 party.members.Add(susan);
 ```
 
-We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a PronounPackage, so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two default pronoun packages included in the library.
+We've added Steve and Susan to the party. The library can select either one of them to fill the role of HERO. When we define Steve and Susan, we also have to give them a [PronounPackage](https://github.com/youthfulIdealism/storyLib/wiki/Pronoun-Packages), so that the library can figure out what pronouns to use when they interact with something. Male and Female are the two default pronoun packages included in the library.
 
 For a bucketload of fun, you can try procedurally generating characters instead of defining them manually.
 
