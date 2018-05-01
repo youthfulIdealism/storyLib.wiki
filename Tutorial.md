@@ -494,3 +494,15 @@ $HERO.NAME$ ducks around the corner and glugs a health potion.
 	change_story my_first_plot_point
 ```
 
+Now, we have to add a filter with the option to my_first_plot_point:
+```
+#filter
+	not_enough_resource HEALTH 20
+	#option Drink a health potion
+		continue_story drink_health_potion
+#end
+```
+
+You should now have an option to drink a health potion whenever your health goes below 20.
+
+Options aren't the only thing that can be added in a #filter. You can add text (which will always be appended at the end), roles, scripts, or even nested #filters.
