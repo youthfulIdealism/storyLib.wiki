@@ -437,7 +437,10 @@ You have $RESOURCE.HEALTH$ health.
 	continue_story give_goblin_pie
 ```
 
-The player's current health should now be displayed whenever this plot point is encountered. You can show any resources by using $RESOURCE.<resource name>$.
+The player's current health should now be displayed whenever this plot point is encountered. You can show any resources by using
+```
+$RESOURCE.<resource name>$.
+```
 
 Now, we should subtract player health when stabbing the goblin. Goblins don't let themselves get stabbed without putting up a fight.
 
@@ -482,7 +485,7 @@ These sorts of things are accomplished with the "#filter" header. Everything bet
 * all the filter conditions are met AND
 * all the roles declared in the filter can be filled
 
-For example, we'll give the player the option to drink a health potion with his/her health is too low. First, we'll add a plot point for the health potion, named "drink_health_potion":
+For example, we'll give the player the option to drink a health potion when his/her health is too low. First, we'll add a plot point for the health potion, named "drink_health_potion":
 ```
 #text
 $HERO.NAME$ ducks around the corner and glugs a health potion.
