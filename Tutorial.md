@@ -309,3 +309,63 @@ class Program
         }
     }
 ```
+
+Most of the setup stayed the same. The new piece is this:
+```
+PlotPoint.continuePlotArcEvent += continueStoryEvent;
+PlotPoint.newPlotArcEvent += changeStoryEvent;
+```
+Whenever the plot moves forward, it fires either a continueStoryEvent or a changeStoryEvent. Since we want to react to the plot moving foward, we need to capture those events...
+
+...which brings us to our event-capturing functions:
+
+```
+static void continueStoryEvent(object sender, Command_Contnue_Story_Args e)
+{
+    //Switch to the next plot. Roles are maintained.
+    instance.plot = e.nextPlotPoint.generatePlotPoint(instance.plot.context, instance.thesaurus);
+}
+
+static void changeStoryEvent(object sender, Command_Contnue_Story_Args e)
+{
+    //Switch to the next plot. Roles are re-generated.
+    instance.plot = e.nextPlotPoint.generatePlotPoint(instance.thesaurus, instance.party);
+}
+```
+
+Each one of these finds out what the next plot point is and assigns it to instance.plot so that it can be printed.
+
+What's the difference between these two functions?
+
+The continueStoryEvent fires when the script wants to continue the story with the same characters assigned to each role. 
+
+The changeStoryEvent fires when the script wants to start a plot point and reroll which characters are assigned to each role.
+
+```
+public void printTextAndPresentOption()
+        {
+            //Print out the story
+            Console.WriteLine(plot.text);
+
+            //print out each option available to the player
+            for (int i = 0; i < plot.options.Count; i++)
+            {
+                Console.WriteLine("\t" + i + "] " + plot.options[i].descriptor);
+            }
+
+            //get the player choice
+            string choiceStr = Console.ReadLine();
+            int choice = -1;
+            while (!int.TryParse(choiceStr, out choice))
+            {
+                choiceStr = Console.ReadLine();
+            }
+
+            //tell the plot to do whatever the player asked
+            plot.MakeChoice(choice);
+
+            //print out the results of the choice.
+            printTextAndPresentOption();
+        }
+```
+This is almost exactly the same as before, but now, we can present and make choices.
