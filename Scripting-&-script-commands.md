@@ -12,3 +12,19 @@ The following scripting commands are built in by default:
 | resource_set | Resource name, amount | `resource_add MORALE 50` | sets the resource to amount |
 | add_tag | Role, string | `add_tag SNOB defenestrated` | adds a tag to the person filling the Role |
 | remove_tag | Role, string | `remove_tag SHOPKEEPER broke` | removes a tag from the person filling the Role  |
+
+# Adding scripting commands
+First, you need to find or implement the correct argument finder for your command. The argument finder will take an array of string arguments and convert them to whatever form needed by your command. For examples, take a look at the existing argument finders.
+
+Next, implement the command. Again, the existing commands are good examples.
+
+Last, register your new command with the CommandRegistrar. For example, the following registry:
+```
+CommandRegistrar.addCommand(new MyCommand(), "my_command");
+```
+
+would render the following valid syntax:
+```
+#script
+    my_command arg arg etc
+```
