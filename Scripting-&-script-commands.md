@@ -1,6 +1,7 @@
 The library contains a series of scripting commands. These can be found either inside a script, or inside an [option](https://github.com/youthfulIdealism/storyLib/wiki/Options). A script begins either the line after a #script header, or the line after an #option header, and ends when the next header begins.
 
 The following scripting commands are built in by default:
+
 | command | arguments | example | function |
 | --- | --- | --- | --- |
 | kill | role | `kill VICTIM` | adds the tag "DEAD" to the party member filling the role |
