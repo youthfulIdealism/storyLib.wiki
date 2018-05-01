@@ -1,1 +1,1 @@
-A Tag is a string containing no whitespace that identifies the characteristics of a given object within the library. PartyMembers and WordExtensions both have tags.
+A Tag is a string containing no whitespace that identifies the characteristics of a given object within the library. PartyMembers and WordExtensions both have tags. A tag might identify emotional characteristics ("intense", "sad", "happy"), states of being ("dead", "rich", "batty"), skillsets ("class_cleric", "class_fighter", "class_teacher"), or any other property useful to your particular usecase.
