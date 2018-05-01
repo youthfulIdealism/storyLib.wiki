@@ -524,3 +524,87 @@ foreach (string file in Directory.EnumerateFiles("<your path>/Thesaurus/"))
 ```
 
 This will tell the thesaurus to assume all files in Thesaurus/ are synonym files.
+
+Now, add a text file named v_run to Thesaurus/. Fill it with the following information:
+```
+#parent v_run
+#tags generic
+#word run
+#word_past ran
+#word_ing running
+#word_present runs
+```
+
+Line by line:
+```
+#parent v_run
+```
+This tells the thesaurus that the current word is a synonym for the word in the file "v_run". Run is totally a synonym for run. Shut up.
+
+```
+#tags generic
+```
+Just like party members, words can have tags. For example, "sprint" is an intense version of "run". If we added "sprint", it might have "#tags intense" instead of "#tags generic". Run is pretty generic, though, so we'll use the tag generic.
+
+Every word should have at least one generic synonym, because if the word replacer can't find a word with the tag you want, it will try to find one with a generic tag instead.
+
+Now, we move on to defining every possible variation of the word:
+```
+#word run
+#word_past ran
+#word_ing running
+#word_present runs
+```
+The word is run. The word in the past tense is ran. The word in the *ing* tense, whatever you call that, is running. The word in the present tense is runs. These variants will be used to generate the correct word for the situation.
+
+Now, we'll add two synonyms, each in their own file.
+
+v_sprint:
+```
+#parent v_run
+#tags intense
+#word sprint
+#word_past sprinted
+#word_ing sprinting
+#word_present sprints
+```
+
+v_dash:
+```
+#parent v_run
+#tags intense
+#word dash
+#word_past dashed
+#word_ing dashing
+#word_present dashes
+```
+
+Now, "run" has two synonyms, "sprint" and "dash", both of which are "intense".
+
+To make "run" be replaced by a synonym, we have to mark it for replacement in the plot file. This is done by surrounding it in braces, like so:
+```
+<v_run intense>
+```
+This tells the word replacer to find a synonym for "run", hopefully an "intense" one, and insert it into the story.
+
+Here's how it looks in the plot file:
+```
+#person HERO
+    no_tag coward
+#person COWARD
+    tag coward
+#text
+$HERO.NAME$ charges around the corner and comes face to face with a goblin. The goblin cackles and draws its sword! $COWARD.NAME$ <run intense> away screaming. \^$COWARD.SEX.HESHE$ wets $COWARD.SEX.HISHER$ pants.
+
+You have $RESOURCE.HEALTH$ health.
+#option Stab the goblin
+	continue_story stab_goblin
+#option Give the goblin pie
+	continue_story give_goblin_pie
+
+#filter
+	not_enough_resource HEALTH 20
+	#option Drink a health potion
+		continue_story drink_health_potion
+#end
+```
