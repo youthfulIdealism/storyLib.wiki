@@ -509,3 +509,18 @@ Now, we have to add a filter with the option to my_first_plot_point:
 You should now have an option to drink a health potion whenever your health goes below 20.
 
 Options aren't the only thing that can be added in a #filter. You can add text (which will always be appended at the end), roles, scripts, or even nested #filters.
+
+# Using the Thesaurus
+The library has the ability to dynamically replace common words with words drawn by from a user-defined thesaurus. We'll try replacing the word "runs" in "$COWARD.NAME$ runs away screaming." because it's boring. We don't want the user to have to read the exact same sentence every time he/she encounters that plot point.
+
+We'll start setting up the code to load a thesaurus. Add a folder to your path named "Thesaurus".
+The following code should be added to setUp(), right after thesaurus = new Thesaurus();
+```
+foreach (string file in Directory.EnumerateFiles("<your path>/Thesaurus/"))
+{
+    thesaurus.addWord(new WordExtensionParser().parse(new Lexer().lex(System.IO.File.ReadAllText(file))));
+}
+
+```
+
+This will tell the thesaurus to assume all files in Thesaurus/ are synonym files.
